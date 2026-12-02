@@ -42,6 +42,29 @@ public class RandomCode {
     }
 
     /**
+     * Controleert of de ingevoerde kleur in de kleurenlijst voorkomt.
+     *
+     * @param kleur ingevoerde kleur van de gebruiker
+     * @param kleuren lijst met toegestane kleuren
+     * @return true als de kleur geldig is, anders false
+     */
+    public boolean invoerControleren(String kleur, String[] kleuren) {
+
+        try {
+            for (int i = 0; i < kleuren.length; i++) {
+                if (kleur.equals(kleuren[i])) {
+                    return true;
+                }
+            }
+
+        } catch (NullPointerException e) {
+            return false;
+        }
+
+        return false;
+    }
+
+    /**
      * Vraagt de gebruiker om een geldige kleur in te voeren.
      *
      * @param kleuren lijst met beschikbare kleuren
@@ -53,15 +76,8 @@ public class RandomCode {
         while (true) {
 
             String kleur = sc.next().toLowerCase();
-            boolean geldig = false;
 
-            for (int i = 0; i < kleuren.length; i++) {
-                if (kleur.equals(kleuren[i])) {
-                    geldig = true;
-                }
-            }
-
-            if (geldig) {
+            if (invoerControleren(kleur, kleuren)) {
                 return kleur;
             }
 
@@ -77,7 +93,9 @@ public class RandomCode {
      * @param invoer kleur die de speler heeft gekozen
      * @param codes de geheime code
      * @param positie positie die gecontroleerd wordt
-     * @return Zwart, Wit of Leeg als resultaat
+     * @return "Zwart" bij een juiste kleur en positie,
+     *         "Wit" bij een juiste kleur op een verkeerde positie,
+     *         "Leeg" als de kleur niet voorkomt
      */
     public String controleerKleur(String invoer, String[] codes, int positie) {
 

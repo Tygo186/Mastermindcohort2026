@@ -11,7 +11,7 @@ public class RandomCode {
 	/**
 	 * Toont het startscherm van Mastermind.
 	 */
-	public static void startScherm() {
+	public void startScherm() {
 	    System.out.println("Welkom in Mastermind 2026!");
 	    System.out.println("'Zwart' = Goede kleur op de goede plaats");
 	    System.out.println("'Wit' = Goede kleur verkeerde plaats");
@@ -50,7 +50,7 @@ public class RandomCode {
      *         "Leeg" als kleur niet voorkomt
      *         
      */
-    public static String controleerKleur(String invoer, String[] codes, int positie) {
+    public String controleerKleur(String invoer, String[] codes, int positie) {
         if (invoer.equals(codes[positie])) {
             return "Zwart";
         }

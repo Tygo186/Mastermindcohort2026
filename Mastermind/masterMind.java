@@ -9,8 +9,9 @@ public class MasterMind {
 		RandomCode code = new RandomCode();
 		RandomCode code2 = new RandomCode();
 		Scanner sc = new Scanner(System.in);
-//		start Scherm mastermind
-		RandomCode.startScherm();
+        RandomCode beginScherm = new RandomCode();
+		//		start Scherm mastermind
+		beginScherm.startScherm();
 
 //		// Kleuren waaruit je kunt kiezen
 		String[] kleuren = { "rood", "groen", "geel", "oranje", "paars", "blauw" };
@@ -22,7 +23,7 @@ public class MasterMind {
 //		herhalings loop voor je beurten
 		for (int rij = 1; rij <= 10; rij++) {
 
-			System.out.println("Rij " + rij + " - Vul 4 kleuren in:");
+			System.out.println("Rij " + rij + " - Vul " + codes.length + " kleuren in:");
 //				uitput zodat de gebruiker weet dat die nu kleuren mag invullen
 			for (int j = 0; j < vakjes.length; j++) {
 				System.out.print("Vakje " + (j + 1) + ": ");

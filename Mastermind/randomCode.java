@@ -73,19 +73,25 @@ public class RandomCode {
      */
     public String kleurInvoeren(String[] kleuren, Scanner sc) {
 
-        while (true) {
+        boolean geldig = false;
+        String kleur = "";
 
-            String kleur = sc.next().toLowerCase();
+        while (!geldig) {
 
-            if (invoerControleren(kleur, kleuren)) {
-                return kleur;
+            kleur = sc.next().toLowerCase();
+
+            geldig = invoerControleren(kleur, kleuren);
+
+            if (!geldig) {
+                System.out.println("Deze kleur bestaat niet.");
+                System.out.println("Kies uit: rood, groen, geel, oranje, paars of blauw.");
+                System.out.print("Vul opnieuw in: ");
             }
-
-            System.out.println("Deze kleur bestaat niet.");
-            System.out.println("Kies uit: rood, groen, geel, oranje, paars of blauw.");
-            System.out.print("Vul opnieuw in: ");
         }
+
+        return kleur;
     }
+
 
     /**
      * Controleert of een ingevoerde kleur overeenkomt met de geheime code.

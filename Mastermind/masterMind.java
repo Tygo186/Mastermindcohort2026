@@ -59,6 +59,10 @@ public class MasterMind {
             // Controleert of de speler heeft verloren
             if (rij == 10) {
                 System.out.println("Je hebt verloren!");
+                System.out.println("De geheime code was:");
+
+                for (int i = 0; i < codes.length; i++) {
+                    System.out.println("Vakje " + (i + 1) + ": " + codes[i]);}
             }
         }
 

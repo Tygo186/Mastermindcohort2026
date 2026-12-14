@@ -101,7 +101,7 @@ public class RandomCode {
      * @param positie positie die gecontroleerd wordt
      * @return "Zwart" bij een juiste kleur en positie,
      *         "Wit" bij een juiste kleur op een verkeerde positie,
-     *         "Leeg" als de kleur niet voorkomt
+     *         "Leeg" als de kleur niet voorkomt.
      */
     public String controleerKleur(String invoer, String[] codes, int positie) {
 

@@ -13,7 +13,7 @@ public class MasterMind {
         // Startscherm Mastermind
         code.startScherm();
 
-        // Kleuren waaruit je kunt kiezen:
+        // Kleuren waaruit je kunt kiezen
         String[] kleuren = { "rood", "groen", "geel", "oranje", "paars", "blauw" };
 
         // Genereert de geheime code
